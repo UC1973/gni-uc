@@ -2,12 +2,11 @@
   "name": "gni-uc",
   "version": "0.1.0",
   "private": true,
-  "workspaces": ["tools/eslint"],
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint",
+    "lint": "node scripts/lint.mjs",
     "test:scan": "tsx --conditions=react-server scripts/test-file-scan.mts"
   },
   "dependencies": {
@@ -22,20 +21,27 @@
     "server-only": "^0.0.1"
   },
   "devDependencies": {
+    "@babel/core": "^8.1.4",
+    "@babel/eslint-parser": "^8.1.2",
+    "@eslint/compat": "^2.1.1",
+    "@next/eslint-plugin-next": "16.4.6",
     "@types/node": "^26.6.11",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19",
     "eslint": "^10.16.0",
+    "eslint-plugin-import": "2.32.0",
+    "eslint-plugin-jsx-a11y": "6.10.2",
+    "eslint-plugin-react": "7.37.5",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "globals": "16.4.0",
+    "oxlint": "^1.95.0",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2"
   },
   "overrides": {
-    "eslint-config-next": {
-      "typescript": "6.0.3",
-      "eslint-plugin-import": { "eslint": "$eslint" },
-      "eslint-plugin-jsx-a11y": { "eslint": "$eslint" },
-      "eslint-plugin-react": { "eslint": "$eslint" }
-    }
+    "eslint-plugin-import": { "eslint": "$eslint" },
+    "eslint-plugin-jsx-a11y": { "eslint": "$eslint" },
+    "eslint-plugin-react": { "eslint": "$eslint" }
   },
   "engines": {
     "node": "26.x"
