@@ -2,6 +2,7 @@
   "name": "gni-uc",
   "version": "0.1.0",
   "private": true,
+  "workspaces": ["tools/eslint"],
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -24,10 +25,17 @@
     "@types/node": "^26.6.11",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19",
-    "eslint": "^9",
-    "eslint-config-next": "16.4.6",
+    "eslint": "^10.16.0",
     "tsx": "^4.23.15",
-    "typescript": "^6.0.3"
+    "typescript": "^7.0.2"
+  },
+  "overrides": {
+    "eslint-config-next": {
+      "typescript": "6.0.3",
+      "eslint-plugin-import": { "eslint": "$eslint" },
+      "eslint-plugin-jsx-a11y": { "eslint": "$eslint" },
+      "eslint-plugin-react": { "eslint": "$eslint" }
+    }
   },
   "engines": {
     "node": "26.x"
