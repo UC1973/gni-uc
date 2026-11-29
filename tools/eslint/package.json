@@ -1,0 +1,8 @@
+{
+  "name": "@gni-uc/eslint-config",
+  "private": true,
+  "devDependencies": {
+    "eslint-config-next": "16.4.6",
+    "typescript": "6.0.3"
+  }
+}

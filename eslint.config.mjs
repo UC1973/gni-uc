@@ -1,6 +1,10 @@
+import { createRequire } from "node:module";
 import { defineConfig, globalIgnores } from "eslint/config";
-import nextVitals from "eslint-config-next/core-web-vitals";
-import nextTs from "eslint-config-next/typescript";
+
+// The Next.js preset's TypeScript lint parser still needs the TypeScript 6 API.
+const requireFromLintWorkspace = createRequire(new URL("./tools/eslint/package.json", import.meta.url));
+const nextVitals = requireFromLintWorkspace("eslint-config-next/core-web-vitals");
+const nextTs = requireFromLintWorkspace("eslint-config-next/typescript");
 
 const eslintConfig = defineConfig([
   ...nextVitals,
